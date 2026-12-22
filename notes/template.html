@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="$lang$">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$pagetitle$ | dnull</title>
+<meta name="description" content="$summary$">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="article">
+<meta property="og:title" content="$pagetitle$">
+<meta property="og:description" content="$summary$">
+<meta property="og:url" content="https://dnull.systems/$lang$/$slug$">
+<link rel="canonical" href="https://dnull.systems/$lang$/$slug$">
+<link rel="alternate" hreflang="uk" href="https://dnull.systems/uk/$slug$">
+<link rel="alternate" hreflang="en" href="https://dnull.systems/en/$slug$">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16'/%3E%3Cpath d='M3 4l4 4-4 4M8 12h5' stroke='%23d0d0d0' stroke-width='1.5' fill='none'/%3E%3C/svg%3E">
+<style>
+:root { color-scheme: dark; }
+html { background: #000; scroll-padding-top: 3.5em; }
+body { margin: 0; background: #000; color: #d0d0d0; font: clamp(15px, .4vw + 13.5px, 18px)/1.6 "Iosevka Term", "Iosevka Nerd Font", "Iosevka", ui-monospace, "JetBrains Mono", "DejaVu Sans Mono", Menlo, monospace; overflow-wrap: anywhere; }
+header { position: sticky; top: 0; display: flex; justify-content: space-between; gap: 1ch; padding: .4em 14px; background: #1a1a1a; z-index: 1; }
+header a, header b { padding: .15em 1ch; text-decoration: none; }
+header b { background: #d0d0d0; color: #000; }
+main { max-width: 78ch; margin: 0 auto; padding: 1em 14px 5em; }
+h1, h2, h3, b, strong { color: #fff; }
+h1 { font-size: 1.6em; line-height: 1.25; }
+h2 { font-size: 1.25em; margin-top: 2.4em; padding-top: .8em; border-top: 1px solid #505050; }
+h3 { font-size: 1.05em; margin-top: 1.8em; }
+h2::before { content: "❯ "; color: #909090; }
+a { color: inherit; }
+a:hover, a:focus-visible { background: #d0d0d0; color: #000; outline: 0; }
+::selection { background: #d0d0d0; color: #000; }
+.d { color: #909090; }
+li { margin: .35em 0; }
+ul, ol { padding-left: 3ch; }
+code { background: #1a1a1a; color: #fff; padding: .05em .4ch; }
+pre { background: #1a1a1a; border: 1px solid #505050; border-radius: 6px; padding: .8em 1.2ch; white-space: pre-wrap; user-select: all; -webkit-user-select: all; }
+pre code { padding: 0; }
+blockquote { margin: 1.5em 0; padding: 0 1.5ch; border-left: 3px solid #505050; color: #b0b0b0; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #505050; padding: .4em 1ch; text-align: left; vertical-align: top; }
+th { color: #fff; background: #1a1a1a; }
+nav.toc { border: 1px solid #505050; border-radius: 8px; padding: .2em 1.3ch; }
+nav.toc ul { list-style: none; padding-left: 0; }
+</style>
+</head>
+<body>
+<header>
+<span><a href="/">~/dnull</a>/<a href="/$lang$/">notes</a></span>
+<span>$if(uk)$<b>UA</b><a href="/en/$slug$" hreflang="en" lang="en" aria-label="English">EN</a>$else$<a href="/uk/$slug$" hreflang="uk" lang="uk" aria-label="Українська">UA</a><b>EN</b>$endif$</span>
+</header>
+<main>
+<h1>$title$</h1>
+$if(date)$<p class="d">$date$</p>$endif$
+$if(contents)$<nav class="toc">
+$table-of-contents$
+</nav>$endif$
+$body$
+</main>
+</body>
+</html>
