@@ -155,9 +155,9 @@ Discover на обох Deck.</p>
 <p>Щоб перевірити, порівняйте контрольні суми в Konsole:</p>
 <pre><code>sha256sum ~/retrodeck/roms/genesis/*</code></pre>
 <h2 id="genesis-setup">Крок 3. Genesis: налаштування, один раз</h2>
-<p>Запустіть будь-яку гру Genesis. Меню RetroArch відкриває
-<code>L4</code> + <code>X</code>, а <code>B</code> звідти веде в головне
-меню.</p>
+<p>Запустіть будь-яку гру Genesis. Меню RetroArch відкривається
+одночасним натисканням обох стіків (<code>L3</code> + <code>R3</code>),
+а <code>B</code> звідти веде в головне меню.</p>
 <p><strong>Обидва:</strong></p>
 <ol type="1">
 <li><strong>Settings → User → Username</strong>: задайте різні імена.
@@ -194,7 +194,7 @@ Configuration</strong>.</li>
 <strong>Stop Netplay Host</strong>.</li>
 </ol>
 <p>Під час гри завантажувати збереження і перезапускати гру може лише
-господар. Перемотку, прискорення і чити не чіпайте.</p>
+господар. Перемотування, прискорення і чити не чіпайте.</p>
 <h2 id="psp">PSP: гра через ad hoc</h2>
 <p>Гра повинна мати режим ad hoc на кількох гравців, наприклад <em>Call
 of Duty: Roads to Victory</em>. Не кожна така гра добре працює в
@@ -256,51 +256,11 @@ Network → Input Latency Frames</strong> на 1–2: буде плавніше,
 </tbody>
 </table>
 <h2 id="romm">Додатково: ігри зі свого сервера RomM</h2>
-<p><a href="https://romm.app">RomM</a> зберігає колекцію ігор на вашому
-сервері, а плагін <a
-href="https://github.com/danielcopper/romm-tender">Tender</a> показує її
-в бібліотеці Steam. Ігри завантажуються одним натисканням, частина
-сейвів синхронізується.</p>
-<h3 id="romm-server">Власник сервера</h3>
-<p>Потрібен RomM 5.4.1 або новіший. Створіть другові окремий акаунт:
-<strong>Administration → Users → Invite</strong>, роль
-<strong>User</strong>. Посилання за замовчуванням діє 10 хвилин.
-Спільний акаунт не підходить: сейви перезаписуватимуть одне одного.</p>
-<h3 id="romm-deck">На Steam Deck</h3>
-<ol type="1">
-<li>Встановіть <a href="https://decky.xyz">Decky Loader</a>. У Desktop
-Mode відкрийте Konsole. Якщо пароля sudo ще немає, задайте його командою
-<code>passwd</code>. Потім:</li>
-</ol>
-<pre><code>curl -L https://github.com/SteamDeckHomebrew/decky-installer/releases/latest/download/install_release.sh | sh</code></pre>
-<ol start="2" type="1">
-<li>Поверніться в Gaming Mode: кнопка <code>...</code> →
-<strong>Decky</strong> → шестерня → <strong>General → Other</strong> →
-увімкніть <strong>Developer mode</strong>.</li>
-<li>Вкладка <strong>Developer</strong> → <strong>Install Plugin from
-URL</strong>:</li>
-</ol>
-<pre><code>https://github.com/danielcopper/romm-tender/releases/download/tender-v0.33.1/Tender.zip</code></pre>
-<ol start="4" type="1">
-<li><code>...</code> → <strong>Tender</strong> → <strong>Settings →
-Connections</strong>: введіть адресу сервера (її дасть власник), потім
-<strong>Sign in</strong>.</li>
-<li><strong>Settings → Emulator sources</strong>: RetroDECK.
-<strong>Settings → Save Sync</strong>: <strong>Enable Save
-Sync</strong>.</li>
-<li><strong>Library → Platforms</strong>: увімкніть потрібні
-системи.</li>
-<li><strong>Sync → Check for changes → Apply Sync</strong>. Ігри
-з’являться в бібліотеці Steam.</li>
-<li>Відкрийте сторінку гри, натисніть <strong>Download</strong>, потім
-<strong>Play</strong>.</li>
-</ol>
-<p>Сейви синхронізуються для Genesis, SNES, NES, GBA і N64. Для PS1,
-PS2, PSP і Dreamcast вони лишаються тільки на Deck, тож перед скиданням
-пристрою скопіюйте <code>~/retrodeck/saves</code> і
-<code>~/retrodeck/states</code>.</p>
-<p>Якщо після оновлення SteamOS вкладка Decky зникла, запустіть його
-встановлення ще раз.</p>
+<p>Якщо в когось із вас є сервер <a href="https://romm.app">RomM</a>,
+обидва можуть завантажувати ігри з нього просто в Gaming Mode, і файли
+точно будуть однакові. Потрібні окремий акаунт для кожного і плагін
+Tender. Усе по кроках: <a href="/uk/steam-deck-retrodeck-romm">Steam
+Deck як ретро-консоль: RetroDECK + RomM</a>.</p>
 <h2 id="sources">Джерела</h2>
 <p><a
 href="https://docs.libretro.com/guides/netplay-getting-started/">RetroArch
@@ -308,8 +268,7 @@ netplay</a> · <a
 href="https://docs.libretro.com/guides/netplay-faq/">RetroArch netplay
 FAQ</a> · <a
 href="https://www.ppsspp.org/docs/multiplayer/how-to-play/">PPSSPP
-multiplayer</a> · <a
-href="https://danielcopper.github.io/romm-tender/">Tender</a></p>
+multiplayer</a></p>
 </main>
 </body>
 </html>

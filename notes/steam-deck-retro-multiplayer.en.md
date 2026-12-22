@@ -59,7 +59,7 @@ sha256sum ~/retrodeck/roms/genesis/*
 
 ## Step 3. Genesis: one-time setup {#genesis-setup}
 
-Start any Genesis game. `L4` + `X` opens the RetroArch menu, and `B` from there goes to the main menu.
+Start any Genesis game. Press both sticks at once (`L3` + `R3`) to open the RetroArch menu, and `B` from there goes to the main menu.
 
 **Both:**
 
@@ -111,37 +111,8 @@ The game needs an ad hoc multiplayer mode, for example *Call of Duty: Roads to V
 
 ## Extra: games from your own RomM server {#romm}
 
-[RomM](https://romm.app) keeps a game collection on your server, and the [Tender](https://github.com/danielcopper/romm-tender) plugin shows it in the Steam library. Games download with one press and some saves sync.
-
-### Server owner {#romm-server}
-
-You need RomM 5.4.1 or newer. Give your friend a separate account: **Administration → Users → Invite**, role **User**. By default the link lasts 10 minutes. Don't share one account: your saves would overwrite each other.
-
-### On the Steam Deck {#romm-deck}
-
-1. Install [Decky Loader](https://decky.xyz). In Desktop Mode, open Konsole. If there is no sudo password yet, set one with `passwd`. Then:
-
-```
-curl -L https://github.com/SteamDeckHomebrew/decky-installer/releases/latest/download/install_release.sh | sh
-```
-
-2. Back in Gaming Mode: `...` button → **Decky** → gear → **General → Other** → turn on **Developer mode**.
-3. **Developer** tab → **Install Plugin from URL**:
-
-```
-https://github.com/danielcopper/romm-tender/releases/download/tender-v0.33.1/Tender.zip
-```
-
-4. `...` → **Tender** → **Settings → Connections**: enter the server address (its owner will give it to you), then **Sign in**.
-5. **Settings → Emulator sources**: RetroDECK. **Settings → Save Sync**: **Enable Save Sync**.
-6. **Library → Platforms**: turn on the systems you want.
-7. **Sync → Check for changes → Apply Sync**. The games appear in the Steam library.
-8. Open a game's page, press **Download**, then **Play**.
-
-Saves sync for Genesis, SNES, NES, GBA and N64. For PS1, PS2, PSP and Dreamcast they stay on the Deck, so copy `~/retrodeck/saves` and `~/retrodeck/states` before resetting it.
-
-If a SteamOS update removes the Decky tab, run its installer again.
+If one of you runs a [RomM](https://romm.app) server, you can both download games from it right in Gaming Mode, and the files are certain to match. Each of you needs a separate account and the Tender plugin. Step by step: [Steam Deck as a retro console: RetroDECK + RomM](/en/steam-deck-retrodeck-romm).
 
 ## Sources {#sources}
 
-[RetroArch netplay](https://docs.libretro.com/guides/netplay-getting-started/) · [RetroArch netplay FAQ](https://docs.libretro.com/guides/netplay-faq/) · [PPSSPP multiplayer](https://www.ppsspp.org/docs/multiplayer/how-to-play/) · [Tender](https://danielcopper.github.io/romm-tender/)
+[RetroArch netplay](https://docs.libretro.com/guides/netplay-getting-started/) · [RetroArch netplay FAQ](https://docs.libretro.com/guides/netplay-faq/) · [PPSSPP multiplayer](https://www.ppsspp.org/docs/multiplayer/how-to-play/)

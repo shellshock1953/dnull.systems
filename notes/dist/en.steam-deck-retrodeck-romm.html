@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steam Deck as a retro console: RetroDECK + RomM | dnull</title>
+<meta name="description" content="Turn a Steam Deck into a retro console
+that downloads games from your own RomM server with one press and syncs
+saves.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Steam Deck as a retro console: RetroDECK + RomM">
+<meta property="og:description" content="Turn a Steam Deck into a retro
+console that downloads games from your own RomM server with one press
+and syncs saves.">
+<meta property="og:url" content="https://dnull.systems/en/steam-deck-retrodeck-romm">
+<link rel="canonical" href="https://dnull.systems/en/steam-deck-retrodeck-romm">
+<link rel="alternate" hreflang="uk" href="https://dnull.systems/uk/steam-deck-retrodeck-romm">
+<link rel="alternate" hreflang="en" href="https://dnull.systems/en/steam-deck-retrodeck-romm">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16'/%3E%3Cpath d='M3 4l4 4-4 4M8 12h5' stroke='%23d0d0d0' stroke-width='1.5' fill='none'/%3E%3C/svg%3E">
+<style>
+:root { color-scheme: dark; }
+html { background: #000; scroll-padding-top: 3.5em; }
+body { margin: 0; background: #000; color: #d0d0d0; font: clamp(15px, .4vw + 13.5px, 18px)/1.6 "Iosevka Term", "Iosevka Nerd Font", "Iosevka", ui-monospace, "JetBrains Mono", "DejaVu Sans Mono", Menlo, monospace; overflow-wrap: anywhere; }
+header { position: sticky; top: 0; display: flex; justify-content: space-between; gap: 1ch; padding: .4em 14px; background: #1a1a1a; z-index: 1; }
+header a, header b { padding: .15em 1ch; text-decoration: none; }
+header b { background: #d0d0d0; color: #000; }
+main { max-width: 78ch; margin: 0 auto; padding: 1em 14px 5em; }
+h1, h2, h3, b, strong { color: #fff; }
+h1 { font-size: 1.6em; line-height: 1.25; }
+h2 { font-size: 1.25em; margin-top: 2.4em; padding-top: .8em; border-top: 1px solid #505050; }
+h3 { font-size: 1.05em; margin-top: 1.8em; }
+h2::before { content: "❯ "; color: #909090; }
+a { color: inherit; }
+a:hover, a:focus-visible { background: #d0d0d0; color: #000; outline: 0; }
+::selection { background: #d0d0d0; color: #000; }
+.d { color: #909090; }
+li { margin: .35em 0; }
+ul, ol { padding-left: 3ch; }
+code { background: #1a1a1a; color: #fff; padding: .05em .4ch; }
+pre { background: #1a1a1a; border: 1px solid #505050; border-radius: 6px; padding: .8em 1.2ch; white-space: pre-wrap; user-select: all; -webkit-user-select: all; }
+pre code { padding: 0; }
+blockquote { margin: 1.5em 0; padding: 0 1.5ch; border-left: 3px solid #505050; color: #b0b0b0; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #505050; padding: .4em 1ch; text-align: left; vertical-align: top; }
+th { color: #fff; background: #1a1a1a; }
+nav.toc { border: 1px solid #505050; border-radius: 8px; padding: .2em 1.3ch; }
+nav.toc ul { list-style: none; padding-left: 0; }
+</style>
+</head>
+<body>
+<header>
+<span><a href="/">~/dnull</a>/<a href="/en/">notes</a></span>
+<span><a href="/uk/steam-deck-retrodeck-romm" hreflang="uk" lang="uk" aria-label="Українська">UA</a><b>EN</b></span>
+</header>
+<main>
+<h1>Steam Deck as a retro console: RetroDECK + RomM</h1>
+<p class="d">2026-12-22</p>
+<nav class="toc">
+<ul>
+<li><a href="#retrodeck" id="toc-retrodeck">Step 1. RetroDECK</a></li>
+<li><a href="#romm" id="toc-romm">Step 2. RomM server</a></li>
+<li><a href="#decky" id="toc-decky">Step 3. Decky Loader</a></li>
+<li><a href="#tender" id="toc-tender">Step 4. The Tender plugin</a></li>
+<li><a href="#connect" id="toc-connect">Step 5. Connect to RomM</a></li>
+<li><a href="#saves" id="toc-saves">Saves: what syncs</a></li>
+<li><a href="#controls" id="toc-controls">Controls</a></li>
+<li><a href="#easier" id="toc-easier">Making old games easier</a></li>
+<li><a href="#troubleshooting" id="toc-troubleshooting">If something
+breaks</a></li>
+<li><a href="#next" id="toc-next">Next</a></li>
+<li><a href="#sources" id="toc-sources">Sources</a></li>
+</ul>
+</nav>
+<p>What you end up with: your retro games show up right in the Steam
+library, download from your own server with one press, and some of their
+saves sync.</p>
+<ul>
+<li><strong><a href="https://retrodeck.net">RetroDECK</a></strong>: all
+the emulators in one app on the Steam Deck.</li>
+<li><strong><a href="https://romm.app">RomM</a></strong>: a server with
+your game collection, artwork and saves.</li>
+<li><strong><a
+href="https://github.com/danielcopper/romm-tender">Tender</a></strong>:
+a plugin that shows the RomM collection in Steam. It used to be called
+RomM Sync (<code>decky-romm-sync</code>).</li>
+</ul>
+<p>No server of your own? Do step 1 and copy games to the Deck by hand,
+you don’t need the rest. If a friend has the server, skip step 2 and ask
+them for its address and an invite.</p>
+<blockquote>
+<p>Checked with RetroDECK 0.10.10b, RomM 5.4.1 and SteamOS 3.9. The
+steps for Tender 0.33.1 come from its docs, and I haven’t run them on a
+fresh Deck yet. Use copies of games you own and BIOS files from your own
+consoles.</p>
+</blockquote>
+<h2 id="retrodeck">Step 1. RetroDECK</h2>
+<ol type="1">
+<li>Power button → <strong>Switch to Desktop</strong>.</li>
+<li>Open <strong>Discover</strong>, find <strong>RetroDECK</strong> and
+install it.</li>
+<li>Launch it and choose where to keep games: internal storage or the SD
+card. Decide now, because changing it later means moving
+everything.</li>
+<li>Open <strong>RetroDECK Configurator</strong> → <strong>Steam
+Tools</strong> → <strong>Add RetroDECK to Steam</strong>. RetroDECK is
+now in Gaming Mode too, with its controls set up.</li>
+</ol>
+<p>From here everything lives in <code>~/retrodeck</code> (or on the SD
+card if you chose it):</p>
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>What’s in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>roms/&lt;system&gt;/</code></td>
+<td>games</td>
+</tr>
+<tr>
+<td><code>bios/</code></td>
+<td>console firmware</td>
+</tr>
+<tr>
+<td><code>saves/</code>, <code>states/</code></td>
+<td>saves and save states</td>
+</tr>
+</tbody>
+</table>
+<h2 id="romm">Step 2. RomM server</h2>
+<p>You need RomM <strong>5.4.1 or newer</strong>: Tender rejects older
+versions. Installation is covered in the <a
+href="https://docs.romm.app/latest/install/docker-compose/">RomM
+docs</a>.</p>
+<p>Lay the files out like this, each system in its own folder:</p>
+<pre><code>library/
+  roms/
+    genesis/
+    snes/
+    psx/
+  bios/
+    psx/
+    ps2/</code></pre>
+<p>Don’t dump all BIOS files in one place: RomM tells the system by the
+folder name. The names are in the <a
+href="https://docs.romm.app/latest/getting-started/folder-structure/">platform
+list</a>. After adding files, scan the library.</p>
+<p><strong>Give every player their own account.</strong> On a shared
+one, saves overwrite each other. To invite someone:
+<strong>Administration → Users → Invite</strong>, role
+<strong>User</strong>. By default the link lasts 10 minutes.</p>
+<p>The Deck has to be able to reach the server. If it is only available
+at home, new games and saves won’t sync elsewhere, but what you already
+downloaded works. If you open the server to the internet, use HTTPS and
+strong passwords.</p>
+<h2 id="decky">Step 3. Decky Loader</h2>
+<p><a href="https://decky.xyz">Decky</a> adds plugins to Gaming Mode. In
+Desktop Mode, open <strong>Konsole</strong>. If there is no sudo
+password yet, set one with <code>passwd</code>. Then:</p>
+<pre><code>curl -L https://github.com/SteamDeckHomebrew/decky-installer/releases/latest/download/install_release.sh | sh</code></pre>
+<p>Go back to Gaming Mode and press <code>...</code>: there should be a
+Decky tab with a plug icon.</p>
+<h2 id="tender">Step 4. The Tender plugin</h2>
+<p>It isn’t in the Decky store, so install it from a link.</p>
+<ol type="1">
+<li><code>...</code> → <strong>Decky</strong> → gear → <strong>General →
+Other</strong> → turn on <strong>Developer mode</strong>.</li>
+<li><strong>Developer</strong> tab → <strong>Install Plugin from
+URL</strong>:</li>
+</ol>
+<pre><code>https://github.com/danielcopper/romm-tender/releases/download/tender-v0.33.1/Tender.zip</code></pre>
+<p>Newer versions are on the <a
+href="https://github.com/danielcopper/romm-tender/releases">releases
+page</a>. Take <code>Tender.zip</code>, not “Source code (zip)”: the
+source archive has no built interface and the plugin silently does
+nothing. I’ve already fallen for that one.</p>
+<h2 id="connect">Step 5. Connect to RomM</h2>
+<ol type="1">
+<li><code>...</code> → <strong>Tender</strong> → <strong>Settings →
+Connections</strong>. Enter the <strong>RomM URL</strong> and press
+<strong>Sign in</strong>. If you use SSO and have no RomM password,
+choose the <strong>Pairing code</strong> method.</li>
+<li><strong>Settings → Emulator sources</strong>: RetroDECK.</li>
+<li><strong>Settings → Save Sync</strong>: turn on <strong>Enable Save
+Sync</strong>.</li>
+<li><strong>Library → Platforms</strong>: turn on the systems you want.
+They all start off.</li>
+<li><strong>Sync → Check for changes → Apply Sync</strong>. The games
+appear in the Steam library.</li>
+<li>For systems that need a BIOS: <strong>Library → Platforms</strong> →
+the system → <strong>Download required for…</strong></li>
+</ol>
+<p>Now open a game’s page in Steam, press <strong>Download</strong>,
+then <strong>Play</strong>.</p>
+<p><strong>Check the whole chain:</strong> download a Genesis or GBA
+game that has its own save option (any RPG will do, most arcade-style
+games won’t). Save in the game itself, not with <code>L4</code> +
+<code>R1</code>, quit, and see whether the save shows up on the game’s
+page in RomM.</p>
+<h2 id="saves">Saves: what syncs</h2>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Saves in RomM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Genesis, SNES, NES, GBA, N64</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>PlayStation 1</td>
+<td>not yet, planned</td>
+</tr>
+<tr>
+<td>PS2, PSP, Dreamcast</td>
+<td>no</td>
+</tr>
+<tr>
+<td>save states on any system</td>
+<td>don’t count on it</td>
+</tr>
+</tbody>
+</table>
+<p>Whatever doesn’t sync exists only on your Deck. Before a reset or
+repair, copy <code>~/retrodeck/saves</code> and
+<code>~/retrodeck/states</code>. The full list is in the <a
+href="https://danielcopper.github.io/romm-tender/user-guide/save-sync-support-matrix/">Tender
+table</a>.</p>
+<h2 id="controls">Controls</h2>
+<p>Pressing both sticks at once, <code>L3</code> + <code>R3</code>,
+always opens the RetroArch menu.</p>
+<p>The other shortcuts need the RetroDECK controller template. Hold
+<code>L4</code> and press:</p>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Y</code></td>
+<td>menu</td>
+</tr>
+<tr>
+<td><code>R1</code> / <code>L1</code></td>
+<td>save / load state</td>
+</tr>
+<tr>
+<td><code>R2</code></td>
+<td>fast-forward</td>
+</tr>
+<tr>
+<td><code>L2</code></td>
+<td>rewind</td>
+</tr>
+<tr>
+<td><code>Start</code></td>
+<td>quit the game</td>
+</tr>
+</tbody>
+</table>
+<p>If you started a game from its own Steam shortcut and <code>L4</code>
+does nothing, pick the template for it: game page → gamepad icon →
+<strong>Controller Layouts → Templates</strong> → the RetroDECK one for
+Steam Deck (Neptune).</p>
+<h2 id="easier">Making old games easier</h2>
+<p>All of this is in <strong>RetroDECK Configurator → Settings</strong>
+and off by default:</p>
+<ul>
+<li><strong>Rewind</strong>: take back a failed jump.</li>
+<li><strong>Quick Resume</strong>: a game continues where you quit.</li>
+<li><strong>RetroAchievements</strong>: achievements for old games. You
+need an account at <a
+href="https://retroachievements.org">retroachievements.org</a> and must
+log in here: a login set up in RomM doesn’t carry over. Leave
+<strong>Hardcore Mode</strong> off, because it blocks rewind, save
+states and cheats.</li>
+</ul>
+<h2 id="troubleshooting">If something breaks</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The Decky tab is gone after a SteamOS update</td>
+<td>Run the Decky installer again (step 3)</td>
+</tr>
+<tr>
+<td>The log says
+<code>Stored token was minted for a different server</code></td>
+<td>The server address changed: sign in to Tender again</td>
+</tr>
+<tr>
+<td>Tender is listed but doesn’t open</td>
+<td>The source archive was installed. Remove it and install
+<code>Tender.zip</code></td>
+</tr>
+<tr>
+<td>A game won’t start and wants a BIOS</td>
+<td><strong>RetroDECK Configurator → Tools → BIOS Checker</strong> shows
+what is missing</td>
+</tr>
+<tr>
+<td>You’re upgrading the old RomM Sync to Tender</td>
+<td>Settings don’t carry over, so repeat step 5. Remove the old plugin
+only once a game’s shortcut (<strong>Properties → Shortcut →
+Target</strong>) shows <code>~/.local/share/romm-tender/bin/</code>.
+Otherwise the games stop launching</td>
+</tr>
+</tbody>
+</table>
+<h2 id="next">Next</h2>
+<p>Once it all works, you can <a
+href="/en/steam-deck-retro-multiplayer">play together over the
+internet</a>.</p>
+<h2 id="sources">Sources</h2>
+<p><a href="https://retrodeck.readthedocs.io/en/latest/">RetroDECK</a> ·
+<a href="https://docs.romm.app/latest/">RomM</a> · <a
+href="https://danielcopper.github.io/romm-tender/">Tender</a></p>
+</main>
+</body>
+</html>

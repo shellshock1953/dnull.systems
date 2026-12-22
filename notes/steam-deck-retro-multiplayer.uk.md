@@ -59,7 +59,7 @@ sha256sum ~/retrodeck/roms/genesis/*
 
 ## Крок 3. Genesis: налаштування, один раз {#genesis-setup}
 
-Запустіть будь-яку гру Genesis. Меню RetroArch відкриває `L4` + `X`, а `B` звідти веде в головне меню.
+Запустіть будь-яку гру Genesis. Меню RetroArch відкривається одночасним натисканням обох стіків (`L3` + `R3`), а `B` звідти веде в головне меню.
 
 **Обидва:**
 
@@ -84,7 +84,7 @@ sha256sum ~/retrodeck/roms/genesis/*
 4. Господар грає за першого гравця, гість за другого. Виберіть у грі режим на двох.
 5. Щоб закінчити, господар натискає **Netplay** → **Stop Netplay Host**.
 
-Під час гри завантажувати збереження і перезапускати гру може лише господар. Перемотку, прискорення і чити не чіпайте.
+Під час гри завантажувати збереження і перезапускати гру може лише господар. Перемотування, прискорення і чити не чіпайте.
 
 ## PSP: гра через ad hoc {#psp}
 
@@ -111,37 +111,8 @@ sha256sum ~/retrodeck/roms/genesis/*
 
 ## Додатково: ігри зі свого сервера RomM {#romm}
 
-[RomM](https://romm.app) зберігає колекцію ігор на вашому сервері, а плагін [Tender](https://github.com/danielcopper/romm-tender) показує її в бібліотеці Steam. Ігри завантажуються одним натисканням, частина сейвів синхронізується.
-
-### Власник сервера {#romm-server}
-
-Потрібен RomM 5.4.1 або новіший. Створіть другові окремий акаунт: **Administration → Users → Invite**, роль **User**. Посилання за замовчуванням діє 10 хвилин. Спільний акаунт не підходить: сейви перезаписуватимуть одне одного.
-
-### На Steam Deck {#romm-deck}
-
-1. Встановіть [Decky Loader](https://decky.xyz). У Desktop Mode відкрийте Konsole. Якщо пароля sudo ще немає, задайте його командою `passwd`. Потім:
-
-```
-curl -L https://github.com/SteamDeckHomebrew/decky-installer/releases/latest/download/install_release.sh | sh
-```
-
-2. Поверніться в Gaming Mode: кнопка `...` → **Decky** → шестерня → **General → Other** → увімкніть **Developer mode**.
-3. Вкладка **Developer** → **Install Plugin from URL**:
-
-```
-https://github.com/danielcopper/romm-tender/releases/download/tender-v0.33.1/Tender.zip
-```
-
-4. `...` → **Tender** → **Settings → Connections**: введіть адресу сервера (її дасть власник), потім **Sign in**.
-5. **Settings → Emulator sources**: RetroDECK. **Settings → Save Sync**: **Enable Save Sync**.
-6. **Library → Platforms**: увімкніть потрібні системи.
-7. **Sync → Check for changes → Apply Sync**. Ігри з'являться в бібліотеці Steam.
-8. Відкрийте сторінку гри, натисніть **Download**, потім **Play**.
-
-Сейви синхронізуються для Genesis, SNES, NES, GBA і N64. Для PS1, PS2, PSP і Dreamcast вони лишаються тільки на Deck, тож перед скиданням пристрою скопіюйте `~/retrodeck/saves` і `~/retrodeck/states`.
-
-Якщо після оновлення SteamOS вкладка Decky зникла, запустіть його встановлення ще раз.
+Якщо в когось із вас є сервер [RomM](https://romm.app), обидва можуть завантажувати ігри з нього просто в Gaming Mode, і файли точно будуть однакові. Потрібні окремий акаунт для кожного і плагін Tender. Усе по кроках: [Steam Deck як ретро-консоль: RetroDECK + RomM](/uk/steam-deck-retrodeck-romm).
 
 ## Джерела {#sources}
 
-[RetroArch netplay](https://docs.libretro.com/guides/netplay-getting-started/) · [RetroArch netplay FAQ](https://docs.libretro.com/guides/netplay-faq/) · [PPSSPP multiplayer](https://www.ppsspp.org/docs/multiplayer/how-to-play/) · [Tender](https://danielcopper.github.io/romm-tender/)
+[RetroArch netplay](https://docs.libretro.com/guides/netplay-getting-started/) · [RetroArch netplay FAQ](https://docs.libretro.com/guides/netplay-faq/) · [PPSSPP multiplayer](https://www.ppsspp.org/docs/multiplayer/how-to-play/)

@@ -152,8 +152,9 @@ files are then certain to match.</p>
 <p>To check, compare checksums in Konsole:</p>
 <pre><code>sha256sum ~/retrodeck/roms/genesis/*</code></pre>
 <h2 id="genesis-setup">Step 3. Genesis: one-time setup</h2>
-<p>Start any Genesis game. <code>L4</code> + <code>X</code> opens the
-RetroArch menu, and <code>B</code> from there goes to the main menu.</p>
+<p>Start any Genesis game. Press both sticks at once (<code>L3</code> +
+<code>R3</code>) to open the RetroArch menu, and <code>B</code> from
+there goes to the main menu.</p>
 <p><strong>Both:</strong></p>
 <ol type="1">
 <li><strong>Settings → User → Username</strong>: pick different names.
@@ -251,50 +252,11 @@ both</td>
 </tbody>
 </table>
 <h2 id="romm">Extra: games from your own RomM server</h2>
-<p><a href="https://romm.app">RomM</a> keeps a game collection on your
-server, and the <a
-href="https://github.com/danielcopper/romm-tender">Tender</a> plugin
-shows it in the Steam library. Games download with one press and some
-saves sync.</p>
-<h3 id="romm-server">Server owner</h3>
-<p>You need RomM 5.4.1 or newer. Give your friend a separate account:
-<strong>Administration → Users → Invite</strong>, role
-<strong>User</strong>. By default the link lasts 10 minutes. Don’t share
-one account: your saves would overwrite each other.</p>
-<h3 id="romm-deck">On the Steam Deck</h3>
-<ol type="1">
-<li>Install <a href="https://decky.xyz">Decky Loader</a>. In Desktop
-Mode, open Konsole. If there is no sudo password yet, set one with
-<code>passwd</code>. Then:</li>
-</ol>
-<pre><code>curl -L https://github.com/SteamDeckHomebrew/decky-installer/releases/latest/download/install_release.sh | sh</code></pre>
-<ol start="2" type="1">
-<li>Back in Gaming Mode: <code>...</code> button →
-<strong>Decky</strong> → gear → <strong>General → Other</strong> → turn
-on <strong>Developer mode</strong>.</li>
-<li><strong>Developer</strong> tab → <strong>Install Plugin from
-URL</strong>:</li>
-</ol>
-<pre><code>https://github.com/danielcopper/romm-tender/releases/download/tender-v0.33.1/Tender.zip</code></pre>
-<ol start="4" type="1">
-<li><code>...</code> → <strong>Tender</strong> → <strong>Settings →
-Connections</strong>: enter the server address (its owner will give it
-to you), then <strong>Sign in</strong>.</li>
-<li><strong>Settings → Emulator sources</strong>: RetroDECK.
-<strong>Settings → Save Sync</strong>: <strong>Enable Save
-Sync</strong>.</li>
-<li><strong>Library → Platforms</strong>: turn on the systems you
-want.</li>
-<li><strong>Sync → Check for changes → Apply Sync</strong>. The games
-appear in the Steam library.</li>
-<li>Open a game’s page, press <strong>Download</strong>, then
-<strong>Play</strong>.</li>
-</ol>
-<p>Saves sync for Genesis, SNES, NES, GBA and N64. For PS1, PS2, PSP and
-Dreamcast they stay on the Deck, so copy <code>~/retrodeck/saves</code>
-and <code>~/retrodeck/states</code> before resetting it.</p>
-<p>If a SteamOS update removes the Decky tab, run its installer
-again.</p>
+<p>If one of you runs a <a href="https://romm.app">RomM</a> server, you
+can both download games from it right in Gaming Mode, and the files are
+certain to match. Each of you needs a separate account and the Tender
+plugin. Step by step: <a href="/en/steam-deck-retrodeck-romm">Steam Deck
+as a retro console: RetroDECK + RomM</a>.</p>
 <h2 id="sources">Sources</h2>
 <p><a
 href="https://docs.libretro.com/guides/netplay-getting-started/">RetroArch
@@ -302,8 +264,7 @@ netplay</a> · <a
 href="https://docs.libretro.com/guides/netplay-faq/">RetroArch netplay
 FAQ</a> · <a
 href="https://www.ppsspp.org/docs/multiplayer/how-to-play/">PPSSPP
-multiplayer</a> · <a
-href="https://danielcopper.github.io/romm-tender/">Tender</a></p>
+multiplayer</a></p>
 </main>
 </body>
 </html>

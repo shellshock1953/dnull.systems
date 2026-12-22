@@ -6,3 +6,4 @@ summary: Практичні нотатки про залізо, Linux і сам�
 Практичні нотатки про залізо, Linux і самохостинг. Пишу для себе, щоб не забути, і для тих, кому цікаво.
 
 - 2026-12-22 [Ретро-ігри вдвох через інтернет на двох Steam Deck](/uk/steam-deck-retro-multiplayer)
+- 2026-12-22 [Steam Deck як ретро-консоль: RetroDECK + RomM](/uk/steam-deck-retrodeck-romm)
