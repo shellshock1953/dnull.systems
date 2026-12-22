@@ -14,6 +14,12 @@ configMapGenerator:
       - index.html
       - 404.html
       - deploy/default.conf
+  - name: notes
+    files:
+      - notes/dist/en.index.html
+      - notes/dist/en.steam-deck-retro-multiplayer.html
+      - notes/dist/uk.index.html
+      - notes/dist/uk.steam-deck-retro-multiplayer.html
 
 labels:
   - pairs:

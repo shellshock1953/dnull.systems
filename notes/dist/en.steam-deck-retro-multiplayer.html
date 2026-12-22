@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retro games for two over the internet on two Steam Decks | dnull</title>
+<meta name="description" content="Set up RetroDECK on two Steam Decks
+and play Genesis or PSP games together over the internet, with no VPN
+and no port forwarding.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Retro games for two over the internet on two Steam Decks">
+<meta property="og:description" content="Set up RetroDECK on two Steam
+Decks and play Genesis or PSP games together over the internet, with no
+VPN and no port forwarding.">
+<meta property="og:url" content="https://dnull.systems/en/steam-deck-retro-multiplayer">
+<link rel="canonical" href="https://dnull.systems/en/steam-deck-retro-multiplayer">
+<link rel="alternate" hreflang="uk" href="https://dnull.systems/uk/steam-deck-retro-multiplayer">
+<link rel="alternate" hreflang="en" href="https://dnull.systems/en/steam-deck-retro-multiplayer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16'/%3E%3Cpath d='M3 4l4 4-4 4M8 12h5' stroke='%23d0d0d0' stroke-width='1.5' fill='none'/%3E%3C/svg%3E">
+<style>
+:root { color-scheme: dark; }
+html { background: #000; scroll-padding-top: 3.5em; }
+body { margin: 0; background: #000; color: #d0d0d0; font: clamp(15px, .4vw + 13.5px, 18px)/1.6 "Iosevka Term", "Iosevka Nerd Font", "Iosevka", ui-monospace, "JetBrains Mono", "DejaVu Sans Mono", Menlo, monospace; overflow-wrap: anywhere; }
+header { position: sticky; top: 0; display: flex; justify-content: space-between; gap: 1ch; padding: .4em 14px; background: #1a1a1a; z-index: 1; }
+header a, header b { padding: .15em 1ch; text-decoration: none; }
+header b { background: #d0d0d0; color: #000; }
+main { max-width: 78ch; margin: 0 auto; padding: 1em 14px 5em; }
+h1, h2, h3, b, strong { color: #fff; }
+h1 { font-size: 1.6em; line-height: 1.25; }
+h2 { font-size: 1.25em; margin-top: 2.4em; padding-top: .8em; border-top: 1px solid #505050; }
+h3 { font-size: 1.05em; margin-top: 1.8em; }
+h2::before { content: "❯ "; color: #909090; }
+a { color: inherit; }
+a:hover, a:focus-visible { background: #d0d0d0; color: #000; outline: 0; }
+::selection { background: #d0d0d0; color: #000; }
+.d { color: #909090; }
+li { margin: .35em 0; }
+ul, ol { padding-left: 3ch; }
+code { background: #1a1a1a; color: #fff; padding: .05em .4ch; }
+pre { background: #1a1a1a; border: 1px solid #505050; border-radius: 6px; padding: .8em 1.2ch; white-space: pre-wrap; user-select: all; -webkit-user-select: all; }
+pre code { padding: 0; }
+blockquote { margin: 1.5em 0; padding: 0 1.5ch; border-left: 3px solid #505050; color: #b0b0b0; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #505050; padding: .4em 1ch; text-align: left; vertical-align: top; }
+th { color: #fff; background: #1a1a1a; }
+nav.toc { border: 1px solid #505050; border-radius: 8px; padding: .2em 1.3ch; }
+nav.toc ul { list-style: none; padding-left: 0; }
+</style>
+</head>
+<body>
+<header>
+<span><a href="/">~/dnull</a>/<a href="/en/">notes</a></span>
+<span><a href="/uk/steam-deck-retro-multiplayer" hreflang="uk" lang="uk" aria-label="Українська">UA</a><b>EN</b></span>
+</header>
+<main>
+<h1>Retro games for two over the internet on two Steam Decks</h1>
+<p class="d">2026-12-22</p>
+<nav class="toc">
+<ul>
+<li><a href="#systems" id="toc-systems">What works online</a></li>
+<li><a href="#retrodeck" id="toc-retrodeck">Step 1. RetroDECK
+(both)</a></li>
+<li><a href="#game" id="toc-game">Step 2. The same game on both
+Decks</a></li>
+<li><a href="#genesis-setup" id="toc-genesis-setup">Step 3. Genesis:
+one-time setup</a></li>
+<li><a href="#genesis-play" id="toc-genesis-play">Step 4. Genesis:
+play</a></li>
+<li><a href="#psp" id="toc-psp">PSP: ad hoc play</a></li>
+<li><a href="#troubleshooting" id="toc-troubleshooting">If it doesn’t
+work</a></li>
+<li><a href="#romm" id="toc-romm">Extra: games from your own RomM
+server</a></li>
+<li><a href="#sources" id="toc-sources">Sources</a></li>
+</ul>
+</nav>
+<p>Two people, two Steam Decks, and a childhood game you want to finish
+together from different cities. You need no VPN, port forwarding or
+router changes: the game goes through a public relay server.</p>
+<p>Follow the steps at the same time, ideally on a voice call. The
+<strong>host</strong> creates the game and the <strong>guest</strong>
+joins it. Decide now who is who.</p>
+<blockquote>
+<p>These steps come from the official docs and were checked against the
+settings of RetroDECK 0.10.10b. A full session between two Decks has not
+been tested yet. I’ll update this once we have played.</p>
+</blockquote>
+<h2 id="systems">What works online</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>System</th>
+<th>Online</th>
+<th>What it feels like</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sega Genesis / Mega Drive</td>
+<td>yes, start here</td>
+<td>one shared screen, like two gamepads on one console</td>
+</tr>
+<tr>
+<td>PSP</td>
+<td>depends on the game</td>
+<td>a screen each, like two PSPs side by side</td>
+</tr>
+<tr>
+<td>PlayStation 1</td>
+<td>experimental</td>
+<td>one shared screen, may be slow</td>
+</tr>
+<tr>
+<td>Dreamcast</td>
+<td>no</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Genesis co-op games are a good first try: <em>Contra: Hard
+Corps</em>, <em>Gunstar Heroes</em>, <em>Streets of Rage 2</em>.</p>
+<h2 id="retrodeck">Step 1. RetroDECK (both)</h2>
+<p>RetroDECK bundles all the emulators you need in one app.</p>
+<ol type="1">
+<li>Power button → <strong>Switch to Desktop</strong>.</li>
+<li>Open <strong>Discover</strong>, find <strong>RetroDECK</strong> and
+install it.</li>
+<li>Launch it once and choose where to keep games: internal storage or
+the SD card. Moving them later takes longer.</li>
+<li>Compare versions. Open <strong>Konsole</strong> and run:</li>
+</ol>
+<pre><code>flatpak info net.retrodeck.retrodeck | grep Version</code></pre>
+<p>The versions must <strong>match</strong>. If they don’t, update
+RetroDECK in Discover on both Decks.</p>
+<h2 id="game">Step 2. The same game on both Decks</h2>
+<p>The game file must be identical to the byte: same game, same region,
+same dump. Use copies of games you own.</p>
+<p><strong>Option A: copy it by hand.</strong> Put the file in the
+system’s folder on both Decks, for example:</p>
+<pre><code>~/retrodeck/roms/genesis/</code></pre>
+<p>The game then shows up in RetroDECK.</p>
+<p><strong>Option B: a shared RomM server.</strong> If one of you runs a
+<a href="https://romm.app">RomM</a> server, you can download games from
+it right in Gaming Mode. Setup is <a href="#romm">at the end</a>. The
+files are then certain to match.</p>
+<p>To check, compare checksums in Konsole:</p>
+<pre><code>sha256sum ~/retrodeck/roms/genesis/*</code></pre>
+<h2 id="genesis-setup">Step 3. Genesis: one-time setup</h2>
+<p>Start any Genesis game. <code>L4</code> + <code>X</code> opens the
+RetroArch menu, and <code>B</code> from there goes to the main menu.</p>
+<p><strong>Both:</strong></p>
+<ol type="1">
+<li><strong>Settings → User → Username</strong>: pick different names.
+RetroDECK gives everyone the same one, <code>RetroDECK</code>.</li>
+</ol>
+<p><strong>Host only</strong>, in <strong>Settings →
+Network</strong>:</p>
+<ol start="2" type="1">
+<li><strong>Use Relay Server</strong>: ON.</li>
+<li><strong>Relay Server Location</strong>: pick the nearest. In Europe
+that is <strong>Madrid</strong>. The default is New York, which adds lag
+there.</li>
+<li><strong>Publicly Announce Netplay</strong>: ON. This is how the
+guest finds you in the list.</li>
+<li><strong>Server Password</strong>: make one up and tell the guest.
+Without it anyone can join.</li>
+</ol>
+<p><strong>Both</strong> save the settings:</p>
+<ol start="6" type="1">
+<li><strong>Main Menu → Configuration File → Save Current
+Configuration</strong>.</li>
+</ol>
+<h2 id="genesis-play">Step 4. Genesis: play</h2>
+<ol type="1">
+<li><strong>Both</strong> start the same game.</li>
+<li><strong>Host</strong>: menu → <strong>Netplay</strong> →
+<strong>Start Netplay Host</strong>.</li>
+<li><strong>Guest</strong>: menu → <strong>Netplay</strong> →
+<strong>Refresh Netplay Host List</strong> → the host’s name →
+password.</li>
+<li>The host is player one, the guest is player two. Choose the
+two-player mode in the game.</li>
+<li>To finish, the host opens <strong>Netplay</strong> → <strong>Stop
+Netplay Host</strong>.</li>
+</ol>
+<p>During play only the host can load a save state or restart the game.
+Leave rewind, fast-forward and cheats alone.</p>
+<h2 id="psp">PSP: ad hoc play</h2>
+<p>The game needs an ad hoc multiplayer mode, for example <em>Call of
+Duty: Roads to Victory</em>. Not every such game runs well in the
+emulator.</p>
+<p><strong>Both</strong> start the game and open the PPSSPP menu →
+<strong>Settings → Networking</strong>:</p>
+<ol type="1">
+<li><strong>Enable networking/WLAN</strong>: ON. RetroDECK ships with it
+off.</li>
+<li><strong>Nickname</strong>: different.</li>
+<li><strong>Ad hoc server</strong>: the same on both, for example
+<code>socom.cc</code> (France, the default).</li>
+<li><strong>Try to use server-provided packet relay</strong>: ON.</li>
+<li><strong>Port offset</strong>: <code>10000</code> on both (the
+default).</li>
+<li>Restart the game. In its multiplayer menu one player creates a room
+and the other joins.</li>
+</ol>
+<h2 id="troubleshooting">If it doesn’t work</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The guest can’t see the host</td>
+<td>Host: check <strong>Use Relay Server</strong> and <strong>Publicly
+Announce Netplay</strong>, then host again. Guest: refresh the list</td>
+</tr>
+<tr>
+<td>Connection refused, or the games drift apart</td>
+<td>Compare RetroDECK versions and the game file’s checksums</td>
+</tr>
+<tr>
+<td>The guest controls nothing</td>
+<td>Guest: <strong>Settings → User Interface → Show Advanced
+Settings</strong> ON, then <strong>Settings → Network → Request Device
+2</strong> ON</td>
+</tr>
+<tr>
+<td>Stutter</td>
+<td>Move closer to the router or use a cable. Then raise
+<strong>Settings → Network → Input Latency Frames</strong> by 1–2:
+smoother, but controls respond slightly later</td>
+</tr>
+<tr>
+<td>PSP players don’t see each other</td>
+<td>Same server and port offset, different nicknames, networking on for
+both</td>
+</tr>
+</tbody>
+</table>
+<h2 id="romm">Extra: games from your own RomM server</h2>
+<p><a href="https://romm.app">RomM</a> keeps a game collection on your
+server, and the <a
+href="https://github.com/danielcopper/romm-tender">Tender</a> plugin
+shows it in the Steam library. Games download with one press and some
+saves sync.</p>
+<h3 id="romm-server">Server owner</h3>
+<p>You need RomM 5.4.1 or newer. Give your friend a separate account:
+<strong>Administration → Users → Invite</strong>, role
+<strong>User</strong>. By default the link lasts 10 minutes. Don’t share
+one account: your saves would overwrite each other.</p>
+<h3 id="romm-deck">On the Steam Deck</h3>
+<ol type="1">
+<li>Install <a href="https://decky.xyz">Decky Loader</a>. In Desktop
+Mode, open Konsole. If there is no sudo password yet, set one with
+<code>passwd</code>. Then:</li>
+</ol>
+<pre><code>curl -L https://github.com/SteamDeckHomebrew/decky-installer/releases/latest/download/install_release.sh | sh</code></pre>
+<ol start="2" type="1">
+<li>Back in Gaming Mode: <code>...</code> button →
+<strong>Decky</strong> → gear → <strong>General → Other</strong> → turn
+on <strong>Developer mode</strong>.</li>
+<li><strong>Developer</strong> tab → <strong>Install Plugin from
+URL</strong>:</li>
+</ol>
+<pre><code>https://github.com/danielcopper/romm-tender/releases/download/tender-v0.33.1/Tender.zip</code></pre>
+<ol start="4" type="1">
+<li><code>...</code> → <strong>Tender</strong> → <strong>Settings →
+Connections</strong>: enter the server address (its owner will give it
+to you), then <strong>Sign in</strong>.</li>
+<li><strong>Settings → Emulator sources</strong>: RetroDECK.
+<strong>Settings → Save Sync</strong>: <strong>Enable Save
+Sync</strong>.</li>
+<li><strong>Library → Platforms</strong>: turn on the systems you
+want.</li>
+<li><strong>Sync → Check for changes → Apply Sync</strong>. The games
+appear in the Steam library.</li>
+<li>Open a game’s page, press <strong>Download</strong>, then
+<strong>Play</strong>.</li>
+</ol>
+<p>Saves sync for Genesis, SNES, NES, GBA and N64. For PS1, PS2, PSP and
+Dreamcast they stay on the Deck, so copy <code>~/retrodeck/saves</code>
+and <code>~/retrodeck/states</code> before resetting it.</p>
+<p>If a SteamOS update removes the Decky tab, run its installer
+again.</p>
+<h2 id="sources">Sources</h2>
+<p><a
+href="https://docs.libretro.com/guides/netplay-getting-started/">RetroArch
+netplay</a> · <a
+href="https://docs.libretro.com/guides/netplay-faq/">RetroArch netplay
+FAQ</a> · <a
+href="https://www.ppsspp.org/docs/multiplayer/how-to-play/">PPSSPP
+multiplayer</a> · <a
+href="https://danielcopper.github.io/romm-tender/">Tender</a></p>
+</main>
+</body>
+</html>
