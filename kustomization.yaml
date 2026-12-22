@@ -18,8 +18,10 @@ configMapGenerator:
     files:
       - notes/dist/en.index.html
       - notes/dist/en.steam-deck-retro-multiplayer.html
+      - notes/dist/en.steam-deck-retrodeck-romm.html
       - notes/dist/uk.index.html
       - notes/dist/uk.steam-deck-retro-multiplayer.html
+      - notes/dist/uk.steam-deck-retrodeck-romm.html
 
 labels:
   - pairs:
